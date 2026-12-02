@@ -7,7 +7,7 @@
   <meta name="description" content="How the Kasa Budget personal finance app handles your transactions, photos, location, purchases, ads and other information.">
   <link rel="canonical" href="https://antonigruba.work/kasa/privacy-policy/">
   <meta name="color-scheme" content="light dark">
-  <link rel="icon" type="image/png" href="/images/favicon.png">
+  <link rel="icon" type="image/png" href="/kasa/images/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -28,7 +28,7 @@
         --line:    #2A3139;
         --text:    #ECEFF2;
         --muted:   #A7B1BC;
-        --accent:  #2BC48A;
+        --accent:  #1EAA75;
       }
     }
 
@@ -60,7 +60,12 @@
     }
     .nav-back:hover { color: var(--text); }
 
+    .nav-wordmark img { width: 28px; height: 28px; border-radius: 8px; }
+
     .nav-wordmark {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
       font-size: 1rem;
       font-weight: 800;
       letter-spacing: 0.16em;
@@ -136,13 +141,13 @@
 
   <nav>
     <a class="nav-back" href="/kasa">← Kasa Budget</a>
-    <span class="nav-wordmark">KASA BUDGET</span>
+    <span class="nav-wordmark"><img src="/kasa/images/app-icon.webp" alt="" width="28" height="28">KASA BUDGET</span>
   </nav>
 
   <main class="privacy">
 
     <h1>Kasa Budget Privacy Policy</h1>
-    <p class="date">Effective date: 13 November 2026 · Last updated: 22 November 2026 (added Kasa Budget Plus, bought through Google Play, and the optional ad for a free day of Plus; also deposit reminders and automatic backups)</p>
+    <p class="date">Effective date: 13 November 2026 · Last updated: 2 December 2026 (language setting, receipt photo copies in automatic backups, where the ad privacy choices appear, deleting all data, and the minimum age)</p>
 
     <div class="summary">
       <h2>The short version</h2>
@@ -169,7 +174,7 @@
         <li>Your wallets, transactions, transfers, categories, labels, notes, budgets and scheduled payments.</li>
         <li>Receipt photos you attach to a transaction. Kasa Budget keeps its own copy of each photo in its private storage.</li>
         <li>The place you add to a transaction, if you choose to add one: its map position and place name.</li>
-        <li>Your settings, such as your main currency, reminder time and theme, and the latest exchange rates, so the app works offline.</li>
+        <li>Your settings, such as your main currency, language, reminder time and theme, and the latest exchange rates, so the app works offline.</li>
         <li>Whether you have Kasa Budget Plus, which wallet you use without it, and when a free day of Plus from an ad ends. This is kept only on the phone and is not part of backups.</li>
         <li>Your passcode, if you set one. It is not stored as you typed it: Kasa Budget keeps a scrambled (hashed) version in your phone's secure storage.</li>
       </ul>
@@ -226,9 +231,10 @@
         Kasa Budget shows no banners and no other ads.
       </p>
       <p>
-        In the EU, the UK and other places where the law requires it, Google first shows a consent form, where you choose whether Google may use
-        your information for personalised ads. If you don't give the consent Google needs, no ad is requested. You can
-        change your choice at any time under "Ad privacy choices" on the Plus screen.
+        In the EU, the UK, Switzerland and other places where the law requires it, Google first shows a consent form, where
+        you choose whether Google may use your information for personalised ads. If you don't give the consent Google
+        needs, no ad is requested. In those places you can change your choice at any time under "Ad privacy choices" on
+        the Plus screen.
       </p>
       <p>
         To show the ad, Google receives information from your phone, such as its advertising ID, IP address, device
@@ -259,7 +265,7 @@
       <ul>
         <li><strong>Camera</strong>: only to take a receipt photo when you choose to. If you pick a photo from your gallery instead, you do it in your phone's own photo picker, and Kasa Budget only receives the photo you pick.</li>
         <li><strong>Location</strong>: only to add a place to a transaction, as described above.</li>
-        <li><strong>Notifications and alarms</strong>: only if you turn on the reminders or alerts described below.</li>
+        <li><strong>Notifications and alarms</strong>: only when you turn on the reminders or alerts described below, or mark an expense as a deposit.</li>
         <li><strong>Google Play billing</strong>: to buy Kasa Budget Plus and check whether your Google account owns it.</li>
         <li><strong>Advertising ID</strong>: added by Google's ads service. It is only used when you choose to watch an ad, as described above.</li>
         <li><strong>Fingerprint or face unlock</strong>: only if you turn it on, to unlock Kasa Budget instead of typing your passcode. Your fingerprint or face is checked by your phone. Kasa Budget never receives it, only whether the check succeeded.</li>
@@ -302,8 +308,8 @@
       </p>
       <p>
         If you turn on automatic backups, you pick a folder with your phone's own folder picker, and Kasa Budget saves
-        backup files only into that folder. If that folder is synced by a cloud service, the files are handled by that
-        service.
+        backup files, and copies of your receipt photos if you choose, only into that folder. It needs no storage
+        permission for this. If that folder is synced by a cloud service, the files are handled by that service.
       </p>
     </section>
 
@@ -330,8 +336,8 @@
       <h2>Your choices and rights</h2>
       <p>
         Because your data is stored on your device, you are in control of it: you can view, change and delete your
-        transactions and other records in the app at any time, delete all your data from the app's settings, or delete
-        everything by uninstalling it. Depending on where you live, you may also have rights under data protection
+        transactions and other records in the app at any time, delete all your data, including the receipt photos it
+        keeps, from the app's settings, or delete everything by uninstalling it. Depending on where you live, you may also have rights under data protection
         law, such as the right to ask what information is held about you or to complain to a data protection
         authority. The developer holds no information about you, but you are welcome to ask a question or make a
         request at the email address above.
@@ -348,7 +354,7 @@
 
     <section>
       <h2>Children</h2>
-      <p>Kasa Budget is not intended for children under 16.</p>
+      <p>Kasa Budget is meant for adults and is not intended for anyone under 18.</p>
     </section>
 
     <section>

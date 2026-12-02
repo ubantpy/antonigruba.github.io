@@ -7,7 +7,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kasa Budget: Personal Finance</title>
-  <meta name="description" content="Kasa Budget is a simple app for tracking what you spend. Budgets, bills and a clear monthly overview, free to use, with Kasa Budget Plus for more. No account, no bank connection: your money stays on your phone.">
+  <meta name="description" content="Kasa Budget is a simple app for tracking what you spend, in English and Polish. Budgets, bills and a clear monthly overview, free to use, with Kasa Budget Plus for more. No account, no bank connection: your money stays on your phone.">
   <link rel="canonical" href="https://antonigruba.work/kasa/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Antoni Gruba">
@@ -20,9 +20,10 @@
   <meta property="og:image:alt" content="Kasa Budget app screens">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#13805A" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0E1216" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#14191E" media="(prefers-color-scheme: dark)">
   <meta name="color-scheme" content="light dark">
-  <link rel="icon" type="image/png" href="/images/favicon.png">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="apple-touch-icon" href="images/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -52,9 +53,10 @@
         --line:        #2A3139;
         --text:        #ECEFF2;
         --muted:       #9AA5B1;
-        --brand:       #2BC48A;
-        --on-brand:    #08140F;
-        --accent-text: #2BC48A;
+        /* the app's dark-mode green; small green text uses a lighter step of it so it stays readable on dark cards */
+        --brand:       #1A9466;
+        --on-brand:    #FFFFFF;
+        --accent-text: #1EAA75;
         --frame:       #2A3139;
         --shadow:      0 24px 60px rgba(0, 0, 0, 0.55);
       }
@@ -113,11 +115,16 @@
     .nav-back:hover { color: var(--text); }
 
     .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
       font-size: 1rem;
       font-weight: 800;
       letter-spacing: 0.16em;
       color: var(--accent-text);
     }
+
+    .nav-brand img { width: 28px; height: 28px; border-radius: 8px; }
 
     .nav-pill {
       font-size: 0.82rem;
@@ -466,8 +473,11 @@
   <nav>
     <div class="container nav-inner">
       <a class="nav-back" href="https://antonigruba.work">← antonigruba.work</a>
-      <a class="nav-brand" href="#top" aria-label="Kasa Budget, back to top">KASA BUDGET</a>
-      <a class="nav-pill" href="/#contact">Get in touch</a>
+      <a class="nav-brand" href="#top" aria-label="Kasa Budget, back to top">
+        <img src="images/app-icon.webp" alt="" width="28" height="28">
+        KASA BUDGET
+      </a>
+      <a class="nav-pill" href="/#contact?test=kasa">Try it early</a>
     </div>
   </nav>
 
@@ -485,7 +495,8 @@
           Kasa Budget is a simple app for tracking what you spend and earn. Add an expense in a few taps, set a budget, plan your bills and see each month at a glance. It’s free to use, and Kasa Budget Plus adds more. No account and no bank connection: your money stays on your phone.
         </p>
         <div class="hero-actions">
-          <span class="status"><span class="dot"></span>In development · Android first</span>
+          <a class="btn btn-primary" href="/#contact?test=kasa">Ask to test it early</a>
+          <span class="status"><span class="dot"></span>In testing on Google Play</span>
         </div>
       </div>
 
@@ -493,7 +504,7 @@
       <div class="phone">
         <picture>
           <source srcset="images/home-dark.webp" media="(prefers-color-scheme: dark)">
-          <img src="images/home-light.webp" width="600" height="1298" alt="Kasa Budget's Home screen: total balance, income and expenses for November, upcoming scheduled payments and today's transactions">
+          <img src="images/home-light.webp" width="600" height="1298" alt="Kasa Budget's Home screen: total balance, income and expenses for November, the scheduled payments still to come this month and today's transactions">
         </picture>
       </div>
     </div>
@@ -511,13 +522,13 @@
               Type the amount on the built-in keypad, which can also add, subtract, multiply and divide, so 25 + 5 is just 30. Pick a category and save. Kasa Budget learns from your notes: write "Coffee" again and the category is already picked.
             </p>
             <p class="feature-body">
-              You can also add labels, a receipt photo, the place, another date, a different currency or a repeat. You never have to.
+              You can also add labels, another date or a repeat, and with Plus a receipt photo, the place or a different currency. You never have to.
             </p>
           </div>
           <div class="phone small">
             <picture>
               <source srcset="images/add-dark.webp" media="(prefers-color-scheme: dark)">
-              <img src="images/add-light.webp" width="600" height="1298" loading="lazy" alt="Adding an expense: 25+5 typed on the keypad makes 30.00 zł, with the Food &amp; Drink category picked and the note Coffee">
+              <img src="images/add-light.webp" width="600" height="1298" loading="lazy" alt="Adding an expense: 25+5 typed on the keypad makes 30.00 zł, with the note Coffee and the Food &amp; Drink category picked">
             </picture>
           </div>
         </div>
@@ -528,10 +539,10 @@
             <span class="feature-label">Overview</span>
             <h2 class="feature-heading">See where it went,<br>month by month.</h2>
             <p class="feature-body">
-              Overview shows your spending by category, money in and out, your balance over time and a few plain numbers: your daily average, how this period compares with the last one, your savings rate and your biggest expense. Tap a category to see what's in it.
+              Overview shows your spending by category and your money in and out, week by week or month by month. Tap a category to see what's in it.
             </p>
             <p class="feature-body">
-              Pick any wallets and any period: a week, a month, a year, all time or your own dates.
+              With Plus, pick a year, all time or your own dates, and see your balance over time, your fixed costs, spending by label and a few plain numbers: your daily average, how this period compares with the last one, your savings rate and your biggest expense.
             </p>
           </div>
           <div class="phone small">
@@ -554,7 +565,7 @@
           <div class="phone small">
             <picture>
               <source srcset="images/budget-dark.webp" media="(prefers-color-scheme: dark)">
-              <img src="images/budget-light.webp" width="600" height="1298" loading="lazy" alt="A Groceries budget: 563.24 zł left of 900.00 zł, a recommended 31.29 zł a day, and a chart of spending against the ideal pace">
+              <img src="images/budget-light.webp" width="600" height="1298" loading="lazy" alt="A Groceries budget: 247.41 zł left of 900.00 zł, a recommended 49.48 zł a day, and a chart of spending against the ideal pace">
             </picture>
           </div>
         </div>
@@ -565,13 +576,13 @@
             <span class="feature-label">Bills</span>
             <h2 class="feature-heading">Regular payments<br>add themselves.</h2>
             <p class="feature-body">
-              Rent, phone, salary: set them up once, from daily to yearly, and Kasa Budget adds them on the day. It can remind you the morning a bill is due, and you can pause one or skip a single payment. You also see your fixed costs and regular income per month.
+              Rent, phone, salary: set them up once, from daily to yearly, and Kasa Budget adds them on the day. It can remind you the morning a bill is due, and you can pause one or skip a single payment. Home shows what's still to come this month, and you see your fixed costs and regular income per month.
             </p>
           </div>
           <div class="phone small">
             <picture>
               <source srcset="images/bills-dark.webp" media="(prefers-color-scheme: dark)">
-              <img src="images/bills-light.webp" width="600" height="1298" loading="lazy" alt="Scheduled transactions: fixed costs and regular income per month, then rent, phone, streaming, salary and car insurance with their next dates">
+              <img src="images/bills-light.webp" width="600" height="1298" loading="lazy" alt="Scheduled transactions: fixed costs and regular income per month, then internet, rent, gym, phone, streaming, salary and car insurance with their next dates">
             </picture>
           </div>
         </div>
@@ -582,7 +593,7 @@
             <span class="feature-label">Moving in</span>
             <h2 class="feature-heading">Bring your<br>history with you.</h2>
             <p class="feature-body">
-              Coming from Spendee? Export each wallet there as a CSV file and pick them all at once in Kasa Budget. Wallets are matched by name or created, and your categories, labels and notes come across with every transaction. Import again later and only the new transactions are added.
+              Coming from Spendee? Export each wallet there as a CSV file and pick them all at once in Kasa Budget, or pick the full data file Spendee support can send you, with your whole history and every wallet. Wallets are matched by name or created, and your categories, labels and notes come across with every transaction. Import again later and only the new transactions are added.
             </p>
             <p class="feature-body">
               Any other app or bank that saves a CSV or Excel file works too: match the columns once and Kasa Budget does the rest.
@@ -607,11 +618,15 @@
         <div class="grid">
           <div class="tile">
             <h3>Wallets and currencies</h3>
-            <p>Cash, card, savings: with Plus, as many wallets as you like, each in its own currency. Over 160 currencies, with exchange rates updated daily.</p>
+            <p>Cash, card, savings: with Plus, as many wallets as you like, each in its own currency, and you can merge two into one. Over 160 currencies, with exchange rates updated daily.</p>
           </div>
           <div class="tile">
             <h3>Find anything</h3>
             <p>Search by note, category or amount, and filter by type, wallet, label or date. Long-press to change or delete several transactions at once.</p>
+          </div>
+          <div class="tile">
+            <h3>Undo</h3>
+            <p>Deleted something or changed a batch by mistake? Tap Undo on the bar that appears, and everything is back as it was.</p>
           </div>
           <div class="tile">
             <h3>Locked and private</h3>
@@ -622,8 +637,16 @@
             <p>Tell Kasa Budget when your day starts, and a taxi home at 2am still counts for the night out it belongs to.</p>
           </div>
           <div class="tile">
+            <h3>Deposits and returns</h3>
+            <p>With Plus, mark a deposit you should get back and get a reminder on the day, or mark a purchase as returned, all of it or part, so your totals stay right.</p>
+          </div>
+          <div class="tile">
             <h3>Backup and export</h3>
-            <p>Save everything to one file and restore it on a new phone, or export to CSV or Excel for any dates you choose.</p>
+            <p>Save everything to one file and restore it on a new phone, or export to CSV or Excel for any dates you choose. With Plus, backups save themselves to a folder you pick.</p>
+          </div>
+          <div class="tile">
+            <h3>English and Polish</h3>
+            <p>Kasa Budget follows your phone's language, or the one you pick. Amounts and dates are written the way you're used to.</p>
           </div>
           <div class="tile">
             <h3>Light and dark</h3>
@@ -645,11 +668,11 @@
           </div>
           <div>
             <h3>No account, no bank login</h3>
-            <p>No sign-up and no password to remember, and Kasa Budget never asks for your bank details. The only thing it downloads is exchange rates.</p>
+            <p>No sign-up and no password to remember, and Kasa Budget never asks for your bank details. The only thing it downloads on its own is exchange rates.</p>
           </div>
           <div>
             <h3>No tracking</h3>
-            <p>No analytics, and your data is never sold. The only ad is one you choose to watch for a free day of Plus.</p>
+            <p>No analytics inside the app, and your data is never sold. The only ad is one you choose to watch for a free day of Plus.</p>
           </div>
         </div>
         <a class="privacy-link" href="privacy-policy/">Read the privacy policy →</a>
@@ -671,8 +694,8 @@
               <li>One wallet and one budget</li>
               <li>Unlimited transactions, categories and labels</li>
               <li>Scheduled payments and bill reminders</li>
-              <li>Monthly overview: cash flow and categories</li>
-              <li>Search, backup, and export to CSV or Excel</li>
+              <li>Overview week by week or month by month: cash flow and categories</li>
+              <li>Search, backups, and export to CSV or Excel</li>
               <li>Passcode, fingerprint and hidden amounts</li>
             </ul>
           </div>
@@ -684,10 +707,10 @@
               <li>Entries in other currencies</li>
               <li>Deposits and returned purchases</li>
               <li>Receipt photos and places</li>
-              <li>Automatic backups</li>
+              <li>Automatic backups and merging wallets</li>
               <li>Everything new that comes next</li>
             </ul>
-            <p class="price">Planned prices: 4.99 zł a month, 39.99 zł a year with 7 days free, or 99.99 zł once. Prices may differ in your country, and Google Play shows the final price before you pay. You can also watch one ad for a free day of Plus.</p>
+            <p class="price">In Poland: 4.99 zł a month or 39.99 zł a year, each with 7 days free, or 99.99 zł once, with no subscription. Subscriptions renew until you cancel them in Google Play. Prices differ in other countries, and Google Play shows the final price before you pay. You can also watch one ad for a free day of Plus.</p>
           </div>
         </div>
         <a class="privacy-link" href="plus-terms/">Read the Kasa Budget Plus terms →</a>
@@ -698,11 +721,11 @@
     <section style="padding-top: 0;">
       <div class="container reveal">
         <div class="cta">
-          <h2 class="section-heading">Still being built.</h2>
+          <h2 class="section-heading">Almost ready.</h2>
           <p class="section-sub">
-            Kasa Budget isn't on the app stores yet. It's coming to Android first. If you'd like to hear when it's ready, or have an idea for it, send me a message.
+            Kasa Budget is being tested on Google Play now, and it comes to Android first. If you have an Android phone and would like to try it before everyone else, ask to join the test. Ideas are welcome too.
           </p>
-          <a class="btn btn-primary" href="/#contact">Get in touch</a>
+          <a class="btn btn-primary" href="/#contact?test=kasa">Ask to test it early</a>
         </div>
       </div>
     </section>
