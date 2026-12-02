@@ -10,13 +10,18 @@ const observer = new IntersectionObserver((entries) => {
 document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
 
 // Pre-fill contact form from URL
+const TEST_REQUESTS = {
+  echoes: `Hi Antoni,\nI'd like to test Echoes before it launches.\n\n- My phone (Android or iPhone): \n- Why I'd like to test it: \n- Do I keep a journal now? (never / sometimes / most days): \n- Google Play or Apple account email for the invite, if different from the one above: `,
+  kasa: `Hi Antoni,\nI'd like to test Kasa Budget before it launches.\n\n- My Android phone: \n- How I keep track of my spending now: \n- Google account email for the Google Play invite, if different from the one above: `,
+};
 function handleProjectLink() {
   const hash = window.location.hash;
   // Request to test an app before it launches, e.g. #contact?test=echoes from the Echoes site
-  if (hash.includes('test=echoes')) {
+  const testApp = (hash.match(/test=(echoes|kasa)/) || [])[1];
+  if (testApp) {
     const textarea = document.getElementById('message');
     if (textarea) {
-      textarea.value = `Hi Antoni,\nI'd like to test Echoes before it launches.\n\n- My phone (Android or iPhone): \n- Why I'd like to test it: \n- Do I keep a journal now? (never / sometimes / most days): \n- Google Play or Apple account email for the invite, if different from the one above: `;
+      textarea.value = TEST_REQUESTS[testApp];
       // Grow the box so every question shows without scrolling inside it,
       // and again once the web fonts have loaded, as they change the text's height
       const fit = () => {
@@ -70,9 +75,10 @@ async function handleSubmit(e) {
             headers: { 'Accept': 'application/json' }
         });
         if (!res.ok) throw new Error(res.status);
-        // Tell Analytics whether this was an Echoes test request, a project access request or a plain message
+        // Tell Analytics whether this was a test request (Echoes or Kasa Budget), a project access request or a plain message
         const message = form.message.value;
         const kind = message.includes('test Echoes') ? 'echoes_test'
+            : message.includes('test Kasa Budget') ? 'kasa_test'
             : message.includes('request access') ? 'project_access' : 'message';
         if (typeof gtag === 'function') gtag('event', 'generate_lead', { form_kind: kind });
         form.reset();
